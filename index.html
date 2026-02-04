@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Tools Hub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f4f6f8;
+}
+header {
+  background: #2563eb;
+  color: white;
+  padding: 15px;
+  text-align: center;
+}
+nav {
+  background: #1e40af;
+  padding: 10px;
+  text-align: center;
+}
+nav a {
+  color: white;
+  margin: 0 10px;
+  text-decoration: none;
+  font-weight: bold;
+}
+section {
+  padding: 20px;
+  max-width: 900px;
+  margin: auto;
+}
+.card {
+  background: white;
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+button {
+  background: #2563eb;
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+input {
+  padding: 8px;
+  width: 100%;
+  margin-bottom: 10px;
+}
+footer {
+  background: #1e293b;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🎓 Student Tools Hub</h1>
+  <p>All essential tools every student needs</p>
+</header>
+
+<nav>
+  <a href="#tools">Tools</a>
+  <a href="#official">Official Sites</a>
+  <a href="#planner">Study Planner</a>
+  <a href="#disclaimer">Disclaimer</a>
+</nav>
+
+<section id="tools">
+
+  <div class="card">
+    <h2>📊 Percentage Calculator</h2>
+    <input type="number" id="total" placeholder="Total Marks">
+    <input type="number" id="obtained" placeholder="Obtained Marks">
+    <button onclick="percentage()">Calculate</button>
+    <p id="result1"></p>
+  </div>
+
+  <div class="card">
+    <h2>🧮 CGPA to Percentage</h2>
+    <input type="number" id="cgpa" placeholder="Enter CGPA">
+    <button onclick="cgpa()">Convert</button>
+    <p id="result2"></p>
+  </div>
+
+</section>
+
+<section id="planner">
+  <div class="card">
+    <h2>📅 Study Planner</h2>
+    <input type="text" id="subject" placeholder="Subject Name">
+    <input type="number" id="hours" placeholder="Hours per day">
+    <button onclick="planner()">Generate</button>
+    <p id="result3"></p>
+  </div>
+</section>
+
+<section id="official">
+  <div class="card">
+    <h2>🔗 Official Student Tools</h2>
+    <ul>
+      <li><a href="https://www.microsoft.com" target="_blank">Microsoft (Official)</a> – Free tools for students</li>
+      <li><a href="https://www.google.com" target="_blank">Google Workspace</a></li>
+      <li><a href="https://www.canva.com" target="_blank">Canva for Students</a></li>
+      <li><a href="https://www.digilocker.gov.in" target="_blank">DigiLocker (India)</a></li>
+    </ul>
+  </div>
+</section>
+
+<section id="disclaimer">
+  <div class="card">
+    <h2>⚠️ Disclaimer</h2>
+    <p>
+      This website is created for educational purposes only.  
+      We are NOT affiliated with Microsoft, Google, Canva, or any other company.
+      All trademarks belong to their respective owners.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Student Tools Hub | Made for Students</p>
+</footer>
+
+<script>
+function percentage() {
+  let total = document.getElementById("total").value;
+  let obtained = document.getElementById("obtained").value;
+  let p = (obtained / total) * 100;
+  document.getElementById("result1").innerText =
+    "Your Percentage: " + p.toFixed(2) + "%";
+}
+
+function cgpa() {
+  let c = document.getElementById("cgpa").value;
+  let p = c * 9.5;
+  document.getElementById("result2").innerText =
+    "Percentage: " + p.toFixed(2) + "%";
+}
+
+function planner() {
+  let s = document.getElementById("subject").value;
+  let h = document.getElementById("hours").value;
+  document.getElementById("result3").innerText =
+    "Study " + s + " for " + h + " hours daily.";
+}
+</script>
+
+</body>
+</html>
